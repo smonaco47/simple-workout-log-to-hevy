@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "simple-workout-log-to-strong"
+version = "0.1.0"
+description = "Script to map simple workout log app export to strong import"
+authors = []
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "3.13.*"
+click = "^8.4.1"
+
+[tool.poetry.group.dev.dependencies]
+mypy = ">=1.9.0"
+ruff = "^0.15.12"
+pytest = "^9.1.1"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+# ignore missing imports rather than failing on third-party libs
+ignore_missing_imports = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]   # pycodestyle, pyflakes, isort, pyupgrade
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
